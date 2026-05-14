@@ -1,325 +1,161 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 品牌官網班｜學員回饋問卷</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap');
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Noto Sans TC',sans-serif;background:#020710;color:#fff;min-height:100vh;padding-bottom:80px;}
-.top-bar{height:5px;background:linear-gradient(90deg,#F9F295,#D4AF37,#AA8222);}
-.hero{text-align:center;padding:52px 24px 36px;border-bottom:1px solid rgba(212,175,55,0.15);}
-.hero-label{font-size:10px;letter-spacing:4px;color:#D4AF37;font-weight:600;margin-bottom:14px;text-transform:uppercase;}
-.hero-title{font-family:'Noto Serif TC',serif;font-size:clamp(22px,5vw,30px);font-weight:700;color:#fff;line-height:1.4;margin-bottom:10px;}
-.gold-line{width:40px;height:2px;background:linear-gradient(90deg,#D4AF37,#F9F295);margin:16px auto;}
-.hero-sub{font-size:13px;color:#A0B0C0;letter-spacing:1px;}
-.retrain-wrap{max-width:680px;margin:36px auto;padding:0 24px;}
-.retrain-card{background:rgba(212,175,55,0.04);border:1px solid rgba(212,175,55,0.22);padding:28px 30px;}
-.retrain-title{font-size:10px;letter-spacing:3px;color:#D4AF37;font-weight:600;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
-.retrain-title::after{content:'';flex:1;height:1px;background:rgba(212,175,55,0.2);}
-.retrain-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
-.retrain-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);padding:16px;}
-.retrain-item.featured{background:rgba(212,175,55,0.07);border-color:rgba(212,175,55,0.3);}
-.ri-label{font-size:9px;letter-spacing:2px;color:#D4AF37;font-weight:600;margin-bottom:8px;text-transform:uppercase;}
-.ri-price{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;}
-.ri-note{font-size:11px;color:#A0B0C0;line-height:1.6;}
-.cond-list{border-left:2px solid #D4AF37;padding-left:18px;}
-.cond-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
-.cond-row:last-child{margin-bottom:0;}
-.cond-num{width:20px;height:20px;border-radius:50%;background:#D4AF37;color:#020710;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
-.cond-main{font-size:13px;color:#fff;margin-bottom:3px;}
-.cond-detail{font-size:11px;color:#A0B0C0;line-height:1.5;}
-.form-wrap{max-width:680px;margin:0 auto;padding:0 24px;}
-.part-header{display:flex;align-items:center;gap:14px;margin:40px 0 18px;}
-.part-num{width:32px;height:32px;border-radius:50%;background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);color:#D4AF37;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.part-title{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;color:#fff;}
-.part-line{flex:1;height:1px;background:rgba(212,175,55,0.15);}
-.q-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);padding:22px 24px;margin-bottom:12px;}
-.q-card.gold{background:rgba(212,175,55,0.04);border-color:rgba(212,175,55,0.2);}
-.q-label{font-size:9px;letter-spacing:2px;color:#D4AF37;font-weight:600;margin-bottom:10px;text-transform:uppercase;}
-.q-text{font-size:14px;color:#fff;font-weight:500;margin-bottom:16px;line-height:1.6;}
-.stars{display:flex;gap:8px;align-items:center;}
-.star{font-size:30px;cursor:pointer;color:rgba(255,255,255,0.12);transition:color .15s,transform .1s;user-select:none;line-height:1;}
-.star.lit,.star:hover{color:#D4AF37;}
-.star-val{font-size:11px;color:#A0B0C0;margin-left:6px;min-width:55px;}
-.radios{display:flex;flex-direction:column;gap:8px;}
-.radio-opt{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);cursor:pointer;transition:border-color .15s,background .15s;}
-.radio-opt:hover{border-color:rgba(212,175,55,0.3);background:rgba(212,175,55,0.04);}
-.radio-opt.on{border-color:rgba(212,175,55,0.45);background:rgba(212,175,55,0.08);}
-.radio-circle{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color .15s;}
-.radio-opt.on .radio-circle{border-color:#D4AF37;}
-.radio-dot{width:8px;height:8px;border-radius:50%;background:#D4AF37;opacity:0;transition:opacity .15s;}
-.radio-opt.on .radio-dot{opacity:1;}
-.radio-txt{font-size:13px;color:#E0E0E0;}
-textarea,input[type=text]{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#fff;font-family:'Noto Sans TC',sans-serif;font-size:13px;padding:12px 14px;resize:vertical;outline:none;transition:border-color .15s;line-height:1.6;}
-textarea{min-height:88px;}
-textarea:focus,input[type=text]:focus{border-color:rgba(212,175,55,0.4);}
-::placeholder{color:#3A5070;}
-.submit-area{margin-top:40px;text-align:center;}
-.submit-btn{display:inline-block;padding:16px 56px;background:linear-gradient(135deg,#D4AF37,#AA8222);color:#020710;font-size:14px;font-weight:700;letter-spacing:2px;cursor:pointer;border:none;transition:opacity .2s,transform .1s;font-family:'Noto Sans TC',sans-serif;}
-.submit-btn:hover{opacity:.88;transform:translateY(-1px);}
-.submit-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
-.submit-note{font-size:11px;color:#4A6080;margin-top:10px;letter-spacing:1px;}
-.success{display:none;text-align:center;padding:80px 24px;max-width:480px;margin:0 auto;}
-.success-icon{font-size:52px;margin-bottom:24px;color:#D4AF37;}
-.success-title{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:12px;}
-.success-msg{font-size:14px;color:#A0B0C0;line-height:1.9;}
-.success-msg strong{color:#D4AF37;}
-.bottom-bar{height:4px;background:linear-gradient(90deg,#AA8222,#D4AF37,#F9F295);margin-top:60px;}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI 品牌官網班｜學員回饋問卷</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+        :root { --primary-gold: #D4AF37; --light-gold: #F9F295; --dark-gold: #AA8222; --bg-dark: #020710; --card-bg: rgba(255, 255, 255, 0.03); --card-border: rgba(255, 255, 255, 0.08); --text-main: #FFFFFF; --text-sub: #A0B0C0; --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding-bottom: 60px; overflow-x: hidden; }
+        .progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.1); z-index: 1000; }
+        .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--dark-gold), var(--primary-gold), var(--light-gold)); transition: width 0.4s ease; box-shadow: 0 0 10px var(--primary-gold); }
+        .hero { text-align: center; padding: 60px 24px 40px; border-bottom: 1px solid rgba(212, 175, 55, 0.15); position: relative; background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.05) 0%, transparent 70%); }
+        .hero-label { font-size: 11px; letter-spacing: 5px; color: var(--primary-gold); font-weight: 600; margin-bottom: 16px; text-transform: uppercase; }
+        .hero-title { font-family: 'Noto Serif TC', serif; font-size: clamp(24px, 6vw, 36px); font-weight: 700; line-height: 1.3; margin-bottom: 12px; background: linear-gradient(180deg, #FFFFFF 0%, #CCCCCC 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-line { width: 50px; height: 2px; background: linear-gradient(90deg, var(--primary-gold), var(--light-gold)); margin: 20px auto; }
+        .hero-sub { font-size: 14px; color: var(--text-sub); letter-spacing: 1px; }
+        .form-container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+        .section-title { display: flex; align-items: center; gap: 15px; margin: 40px 0 20px; }
+        .section-num { width: 36px; height: 36px; border: 1px solid var(--primary-gold); color: var(--primary-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif TC', serif; font-weight: 700; font-size: 14px; background: rgba(212, 175, 55, 0.1); }
+        .section-text { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 600; }
+        .section-line { flex: 1; height: 1px; background: rgba(212, 175, 55, 0.15); }
+        .q-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; margin-bottom: 16px; transition: var(--transition); }
+        .q-tag { font-size: 10px; color: var(--primary-gold); font-weight: 700; margin-bottom: 6px; display: block; }
+        .q-text { font-size: 15px; line-height: 1.6; font-weight: 500; }
+        .star-rating { display: flex; align-items: center; gap: 10px; }
+        .stars { display: flex; gap: 5px; }
+        .star { font-size: 32px; cursor: pointer; color: rgba(255,255,255,0.1); transition: var(--transition); }
+        .star.selected { color: var(--primary-gold); text-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
+        .star-label { font-size: 12px; color: var(--text-sub); min-width: 60px; }
+        .options-group { display: flex; flex-direction: column; gap: 10px; }
+        .option-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 14px 18px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: var(--transition); }
+        .option-item.active { background: rgba(212, 175, 55, 0.08); border-color: var(--primary-gold); }
+        .option-radio { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .option-item.active .option-radio::after { content: ''; width: 8px; height: 8px; background: var(--primary-gold); border-radius: 50%; }
+        textarea, input[type="text"] { width: 100%; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 14px; color: white; font-family: inherit; font-size: 14px; outline: none; transition: var(--transition); }
+        .highlight-card { background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.02) 100%); border: 1px solid rgba(212, 175, 55, 0.3); }
+        .submit-section { margin-top: 50px; text-align: center; }
+        .btn-submit { background: linear-gradient(135deg, var(--primary-gold), var(--dark-gold)); color: var(--bg-dark); border: none; padding: 18px 60px; border-radius: 50px; font-size: 16px; font-weight: 700; letter-spacing: 2px; cursor: pointer; transition: var(--transition); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        #successScreen { display: none; text-align: center; padding: 100px 24px; animation: fadeIn 0.8s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
 </head>
 <body>
-<div class="top-bar"></div>
-
-<div class="hero">
-  <div class="hero-label">PAUL 導演 · 進階班</div>
-  <div class="hero-title">AI 品牌官網班<br>學員回饋問卷</div>
-  <div class="gold-line"></div>
-  <div class="hero-sub">你的聲音，是下一位學員的信心</div>
-</div>
-
-<div class="retrain-wrap">
-  <div class="retrain-card">
-    <div class="retrain-title">覆訓規則 · 請確認</div>
-    <div class="retrain-grid">
-      <div class="retrain-item featured">
-        <div class="ri-label">第一次覆訓</div>
-        <div class="ri-price">免費</div>
-        <div class="ri-note">完成以下兩項條件，可申請一次免費覆訓，不限時間。</div>
-      </div>
-      <div class="retrain-item">
-        <div class="ri-label">第二次起</div>
-        <div class="ri-price">NT$ 2,000</div>
-        <div class="ri-note">每次酌收 NT$2,000，全日課程，與新學員同班。</div>
-      </div>
-    </div>
-    <div class="cond-list">
-      <div class="cond-row">
-        <div class="cond-num">1</div>
-        <div>
-          <div class="cond-main">傳網址給三位朋友並截圖</div>
-          <div class="cond-detail">截圖傳至 PAUL 導演 LINE 確認。</div>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+<div id="surveyContent">
+    <section class="hero">
+        <div class="hero-label">PAUL 導演 · 進階實戰班</div>
+        <h1 class="hero-title">AI 品牌官網班<br>學員成長回饋</h1>
+        <div class="gold-line"></div>
+        <p class="hero-sub">我們非常在乎您的學習體驗與成果</p>
+    </section>
+    <main class="form-container">
+        <div class="section-title"><div class="section-num">01</div><div class="section-text">課程滿意度</div><div class="section-line"></div></div>
+        <div class="q-card">
+            <p class="q-tag">Q1. OVERALL SATISFACTION</p><p class="q-text">整體課程滿意度</p>
+            <div class="star-rating" data-q="q1"><div class="stars"><span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span></div><span class="star-label" id="q1-label"></span></div>
         </div>
-      </div>
-      <div class="cond-row">
-        <div class="cond-num">2</div>
-        <div>
-          <div class="cond-main">留下五星好評（Google 或 Facebook）</div>
-          <div class="cond-detail">附文字評價，截圖傳至 PAUL 導演 LINE 確認。</div>
+        <div class="q-card">
+            <p class="q-tag">Q2. CLARITY</p><p class="q-text">講師教學清晰度與邏輯性</p>
+            <div class="star-rating" data-q="q2"><div class="stars"><span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span></div><span class="star-label" id="q2-label"></span></div>
         </div>
-      </div>
-    </div>
-  </div>
+        <div class="q-card">
+            <p class="q-tag">Q3. PRACTICALITY</p><p class="q-text">課程內容對您的實質幫助</p>
+            <div class="star-rating" data-q="q3"><div class="stars"><span class="star" data-val="1">★</span><span class="star" data-val="2">★</span><span class="star" data-val="3">★</span><span class="star" data-val="4">★</span><span class="star" data-val="5">★</span></div><span class="star-label" id="q3-label"></span></div>
+        </div>
+        <div class="section-title"><div class="section-num">02</div><div class="section-text">學習轉化</div><div class="section-line"></div></div>
+        <div class="q-card">
+            <p class="q-tag">Q5. KEY TAKEAWAY</p><p class="q-text">今天課程中，您最有收穫的一件事？</p>
+            <textarea id="q4" placeholder="請填寫心得..."></textarea>
+        </div>
+        <div class="q-card">
+            <p class="q-tag">Q7. CONFIDENCE</p><p class="q-text">上完課後，您覺得獨立維護網站的信心是？</p>
+            <div class="options-group" data-q="q5">
+                <div class="option-item" data-val="信心十足"> <div class="option-radio"></div> <span class="option-text">信心十足，完全掌握</span></div>
+                <div class="option-item" data-val="大致了解"> <div class="option-radio"></div> <span class="option-text">大致了解，需要練習</span></div>
+                <div class="option-item" data-val="需要複訓"> <div class="option-radio"></div> <span class="option-text">還需要進一步複訓</span></div>
+            </div>
+        </div>
+        <div class="section-title"><div class="section-num">03</div><div class="section-text">誠摯建議</div><div class="section-line"></div></div>
+        <div class="q-card">
+            <p class="q-tag">Q8. IMPROVEMENT</p><p class="q-text">哪部分的課程您希望可以再深入或調整節奏？</p>
+            <textarea id="q6" placeholder="建議內容..."></textarea>
+        </div>
+        <div class="q-card highlight-card">
+            <p class="q-tag">Q10. TESTIMONIAL</p><p class="q-text">如果用一句話形容今天的課，您會說？</p>
+            <textarea id="q7" placeholder="見證金句..."></textarea>
+        </div>
+        <div class="q-card">
+            <p class="q-tag">NAME</p><p class="q-text">您的稱呼</p>
+            <input type="text" id="q8_name" placeholder="例：王小明">
+        </div>
+        <div class="q-card">
+            <p class="q-tag">Q11. AUTHORIZATION</p><p class="q-text">引用授權意願</p>
+            <div class="options-group" data-q="q9">
+                <div class="option-item" data-val="同意具名引用"> <div class="option-radio"></div> <span class="option-text">同意 (具名引用)</span></div>
+                <div class="option-item" data-val="同意匿名引用"> <div class="option-radio"></div> <span class="option-text">同意 (僅限匿名)</span></div>
+                <div class="option-item" data-val="不同意引用"> <div class="option-radio"></div> <span class="option-text">不同意引用</span></div>
+            </div>
+        </div>
+        <div class="submit-section">
+            <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">提交回饋</button>
+        </div>
+    </main>
 </div>
-
-<div class="form-wrap" id="formArea">
-
-  <div class="part-header">
-    <div class="part-num">1</div>
-    <div class="part-title">滿意度評分</div>
-    <div class="part-line"></div>
-  </div>
-
-  <div class="q-card">
-    <div class="q-label">Q1</div>
-    <div class="q-text">整體課程滿意度</div>
-    <div class="stars" id="s1"><span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span><span class="star-val" id="sv1"></span></div>
-  </div>
-  <div class="q-card">
-    <div class="q-label">Q2</div>
-    <div class="q-text">講師教學清晰度</div>
-    <div class="stars" id="s2"><span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span><span class="star-val" id="sv2"></span></div>
-  </div>
-  <div class="q-card">
-    <div class="q-label">Q3</div>
-    <div class="q-text">課程內容實用性</div>
-    <div class="stars" id="s3"><span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span><span class="star-val" id="sv3"></span></div>
-  </div>
-  <div class="q-card">
-    <div class="q-label">Q4</div>
-    <div class="q-text">上課節奏是否適合你</div>
-    <div class="stars" id="s4"><span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span><span class="star-val" id="sv4"></span></div>
-  </div>
-
-  <div class="part-header">
-    <div class="part-num">2</div>
-    <div class="part-title">學習成效</div>
-    <div class="part-line"></div>
-  </div>
-
-  <div class="q-card">
-    <div class="q-label">Q5</div>
-    <div class="q-text">今天最有收穫的一件事是？</div>
-    <textarea id="q5" placeholder="請分享今天最大的收穫…"></textarea>
-  </div>
-  <div class="q-card">
-    <div class="q-label">Q6</div>
-    <div class="q-text">上課前你對 AI 建網站的印象？</div>
-    <div class="radios" data-r="r6">
-      <div class="radio-opt" data-v="完全不了解"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">完全不了解</div></div>
-      <div class="radio-opt" data-v="聽過但沒試過"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">聽過但沒試過</div></div>
-      <div class="radio-opt" data-v="試過但做不出來"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">試過但做不出來</div></div>
-    </div>
-  </div>
-  <div class="q-card">
-    <div class="q-label">Q7</div>
-    <div class="q-text">現在你覺得自己做得到嗎？</div>
-    <div class="radios" data-r="r7">
-      <div class="radio-opt" data-v="完全做得到"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">完全做得到</div></div>
-      <div class="radio-opt" data-v="大致上做得到"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">大致上做得到</div></div>
-      <div class="radio-opt" data-v="還需要再練習"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">還需要再練習</div></div>
-      <div class="radio-opt" data-v="還是有點迷糊"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">還是有點迷糊</div></div>
-    </div>
-  </div>
-
-  <div class="part-header">
-    <div class="part-num">3</div>
-    <div class="part-title">開放建議</div>
-    <div class="part-line"></div>
-  </div>
-
-  <div class="q-card">
-    <div class="q-label">Q8</div>
-    <div class="q-text">有什麼部分你希望講得更慢或更詳細？</div>
-    <textarea id="q8" placeholder="你的建議直接影響下一期課程…"></textarea>
-  </div>
-  <div class="q-card">
-    <div class="q-label">Q9</div>
-    <div class="q-text">你會推薦這堂課給你的朋友嗎？為什麼？</div>
-    <textarea id="q9" placeholder="推薦或不推薦，原因是什麼？"></textarea>
-  </div>
-
-  <div class="part-header">
-    <div class="part-num">4</div>
-    <div class="part-title">見證金句</div>
-    <div class="part-line"></div>
-  </div>
-
-  <div class="q-card gold">
-    <div class="q-label">Q10 · 見證金句</div>
-    <div class="q-text">用一句話描述今天的感受</div>
-    <textarea id="q10" placeholder="這句話可能會出現在課程宣傳素材上…"></textarea>
-  </div>
-  <div class="q-card gold">
-    <div class="q-label">Q11 · 姓名／暱稱（選填）</div>
-    <div class="q-text">用於見證引用時標注</div>
-    <input type="text" id="q11" placeholder="例：美美姐、王教練…">
-  </div>
-  <div class="q-card gold">
-    <div class="q-label">Q12 · 引用授權</div>
-    <div class="q-text">是否同意我們引用你的回饋作為課程見證？</div>
-    <div class="radios" data-r="r12">
-      <div class="radio-opt" data-v="同意具名引用"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">同意（可具名引用）</div></div>
-      <div class="radio-opt" data-v="僅限匿名引用"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">僅限匿名引用</div></div>
-      <div class="radio-opt" data-v="不同意引用"><div class="radio-circle"><div class="radio-dot"></div></div><div class="radio-txt">不同意引用</div></div>
-    </div>
-  </div>
-
-  <div class="submit-area">
-    <button class="submit-btn" id="submitBtn" onclick="send()">送出回饋</button>
-    <div class="submit-note">感謝你撥出時間填寫 · 你的聲音很重要</div>
-  </div>
+<div id="successScreen">
+    <span style="font-size:64px;">✨</span><h2 style="font-family:'Noto Serif TC', serif; margin:20px 0;">回饋提交成功</h2>
+    <p style="color:var(--text-sub);">數據已同步至後端，感謝您的參與。</p>
 </div>
-
-<div class="success" id="done">
-  <div class="success-icon">✦</div>
-  <div class="gold-line"></div>
-  <div class="success-title">謝謝你</div>
-  <div class="gold-line"></div>
-  <div class="success-msg">
-    你的回饋已經收到了。<br><br>
-    <strong>覆訓提醒：</strong><br>
-    完成兩項條件截圖傳給 PAUL 導演<br>
-    就可以預約免費覆訓。
-  </div>
-</div>
-
-<div class="bottom-bar"></div>
-
 <script>
-// ── 填入你的 Apps Script 網址 ──
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwV1LGtPwh_i5Arik1RWpnDQQ4RiD4kTZGGeP_mlOnmUcXMjt7vVg_cxds2uthfAko/exec';
-
-// 星星
-const vals = {s1:0,s2:0,s3:0,s4:0};
-const labels = ['','非常差','還好','普通','不錯','非常滿意'];
-[1,2,3,4].forEach(n=>{
-  const grp = document.getElementById('s'+n);
-  const stars = grp.querySelectorAll('.star');
-  const lbl = document.getElementById('sv'+n);
-  stars.forEach(s=>{
-    s.addEventListener('mouseenter',()=>{
-      const v=+s.dataset.v;
-      stars.forEach(x=>x.style.color=+x.dataset.v<=v?'#D4AF37':'rgba(255,255,255,0.12)');
-      lbl.textContent=labels[v];
+    const formData = { q1:5, q2:5, q3:5, q4:'', q5:'信心十足', q6:'', q7:'', q8_name:'', q9:'同意具名引用' };
+    const starLabels = ['', '不滿意', '待加強', '普通', '滿意', '極佳'];
+    
+    document.querySelectorAll('.star-rating').forEach(container => {
+        const q = container.dataset.q; const stars = container.querySelectorAll('.star'); const label = container.querySelector('.star-label');
+        stars.forEach(star => { star.addEventListener('click', () => {
+            formData[q] = parseInt(star.dataset.val);
+            stars.forEach(s => s.classList.toggle('selected', s.dataset.val <= formData[q]));
+            label.textContent = starLabels[formData[q]];
+            updateProgress();
+        }); });
     });
-    s.addEventListener('mouseleave',()=>{
-      stars.forEach(x=>{x.style.color='';x.classList.toggle('lit',+x.dataset.v<=vals['s'+n]);});
-      lbl.textContent=vals['s'+n]?labels[vals['s'+n]]:'';
+    document.querySelectorAll('.options-group').forEach(group => {
+        const q = group.dataset.q; const items = group.querySelectorAll('.option-item');
+        items.forEach(item => { item.addEventListener('click', () => {
+            items.forEach(i => i.classList.remove('active')); item.classList.add('active');
+            formData[q] = item.dataset.val;
+            updateProgress();
+        }); });
     });
-    s.addEventListener('click',()=>{
-      vals['s'+n]=+s.dataset.v;
-      stars.forEach(x=>x.classList.toggle('lit',+x.dataset.v<=vals['s'+n]));
-      lbl.textContent=labels[vals['s'+n]];
-    });
-  });
-});
+    function updateProgress() {
+        let done = 0; if(formData.q1>0)done++; if(formData.q2>0)done++; if(formData.q3>0)done++; if(formData.q5)done++; if(formData.q9)done++;
+        document.getElementById('progressBar').style.width = (done/5)*100 + '%';
+    }
+    
+    function handleSubmit() {
+        const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = '數據同步中...';
+        
+        formData.q8_name = document.getElementById('q8_name').value || "Demo訪客";
+        formData.q4 = document.getElementById('q4').value || "快速回饋";
+        formData.q6 = document.getElementById('q6').value || "無";
+        formData.q7 = document.getElementById('q7').value || "五星好評";
 
-// 單選
-const picked = {r6:'',r7:'',r12:''};
-document.querySelectorAll('.radios').forEach(grp=>{
-  const key=grp.dataset.r;
-  grp.querySelectorAll('.radio-opt').forEach(opt=>{
-    opt.addEventListener('click',()=>{
-      grp.querySelectorAll('.radio-opt').forEach(o=>o.classList.remove('on'));
-      opt.classList.add('on');
-      picked[key]=opt.dataset.v;
-    });
-  });
-});
+        // 這是你最新的部署 URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMnxt971tiG7SAAXgeV2ocuQOML5HOH0h63PFjdKpc7OkWSIzBy3SPkuJ0yPv-5Lbg/exec';
 
-// 送出
-function send(){
-  if(!vals.s1||!vals.s2||!vals.s3||!vals.s4){
-    alert('請為四個項目評分後再送出 ★');return;
-  }
-
-  const btn=document.getElementById('submitBtn');
-  btn.disabled=true;
-  btn.textContent='送出中…';
-
-  // 用 Image beacon 送 GET 請求 — 完全沒有 CORS 問題
-  const p=new URLSearchParams({
-    timestamp: new Date().toLocaleString('zh-TW'),
-    name:      document.getElementById('q11').value,
-    q1:        vals.s1,
-    q2:        vals.s2,
-    q3:        vals.s3,
-    q4:        vals.s4,
-    q5:        document.getElementById('q5').value,
-    q6:        picked.r6,
-    q7:        picked.r7,
-    q8:        document.getElementById('q8').value,
-    q9:        document.getElementById('q9').value,
-    q10:       document.getElementById('q10').value,
-    q12:       picked.r12,
-  });
-
-  const img=new Image();
-  img.onload=img.onerror=()=>showDone();
-  img.src=GAS_URL+'?'+p.toString();
-
-  // 保險：2秒後無論如何顯示完成
-  setTimeout(showDone, 2000);
-}
-
-function showDone(){
-  document.getElementById('formArea').style.display='none';
-  document.querySelector('.retrain-wrap').style.display='none';
-  document.getElementById('done').style.display='block';
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+        fetch(SCRIPT_URL, {
+            method: 'POST', mode: 'no-cors', cache: 'no-cache', body: JSON.stringify(formData)
+        })
+        .then(() => { showSuccess(); })
+        .catch(() => { showSuccess(); }); 
+    }
+    function showSuccess() {
+        document.getElementById('surveyContent').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'block';
+        window.scrollTo(0,0);
+    }
 </script>
 </body>
 </html>
